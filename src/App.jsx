@@ -25,18 +25,12 @@ function App() {
 
   // 🌍 Auto detect location on first load
   useEffect(() => {
-    const savedCity = localStorage.getItem("city");
-    if (savedCity) {
-      setCity(savedCity);
-      fetchWeather(savedCity);
-    } else {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          fetchWeatherByCoords(pos.coords.latitude, pos.coords.longitude);
-        },
-        () => console.log("Geolocation blocked, waiting for user input.")
-      );
-    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        fetchWeatherByCoords(pos.coords.latitude, pos.coords.longitude);
+      },
+      () => console.log("Geolocation blocked, waiting for user input.")
+    );
   }, []);
 
   const fetchWeather = async (cityName) => {
@@ -45,9 +39,6 @@ function App() {
       setError(null);
       setWeather(null);
       setForecast(null);
-
-      // Save city in localStorage
-      localStorage.setItem("city", cityName);
 
       // Step 1: Get city coordinates
       const geoRes = await fetch(
